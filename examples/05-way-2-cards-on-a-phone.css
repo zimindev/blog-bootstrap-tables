@@ -1,0 +1,6 @@
+@media (max-width: 575.98px) {
+  .table-cards thead { display: none; }
+  .table-cards tr { display: block; margin-bottom: 1rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; }
+  .table-cards td { display: flex; justify-content: space-between; gap: 1rem; }
+  .table-cards td::before { content: attr(data-label); font-weight: 600; }
+}

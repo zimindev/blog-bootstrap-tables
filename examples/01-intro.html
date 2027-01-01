@@ -1,0 +1,34 @@
+<div class="container py-3">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <caption>Orders of this week</caption>
+      <thead class="table-success">
+        <tr>
+          <th scope="col"><button class="btn btn-sm fw-bold p-0">Plant ↕</button></th>
+          <th scope="col" class="text-end"><button class="btn btn-sm fw-bold p-0">Price ↕</button></th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Palm</th><td class="text-end">40</td><td><span class="badge text-bg-success">Paid</span></td></tr>
+        <tr><th scope="row">Cactus</th><td class="text-end">9</td><td><span class="badge text-bg-warning">Waiting</span></td></tr>
+        <tr><th scope="row">Fern</th><td class="text-end">15</td><td><span class="badge text-bg-danger">Cancelled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const body = document.querySelector('tbody');
+
+  document.querySelectorAll('thead button').forEach((button, column) => {
+    let up = false;
+    button.addEventListener('click', () => {
+      up = !up;
+      const text = (row) => row.cells[column].textContent;
+      const rows = [...body.rows].sort((a, b) =>
+        text(a).localeCompare(text(b), 'en', { numeric: true }) * (up ? 1 : -1));
+      body.append(...rows);
+    });
+  });
+</script>
